@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Quant | 中芯国际 A/H 股行情分析</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #0f1923;
+            color: #e8e8e8;
+            min-height: 100vh;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 50%, #1a2a3a 100%);
+            padding: 80px 32px 60px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .hero .tagline {
+            font-size: 18px;
+            color: #adb5bd;
+            margin-bottom: 32px;
+        }
+        .hero .meta {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2c3e50;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        @media (max-width: 768px) {
+            .cards { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 28px; }
+        }
+        .card {
+            background: #1e2d3d;
+            border: 1px solid #2c3e50;
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            border-color: #3498db;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(52, 152, 219, 0.15);
+        }
+        .card-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ecf0f1;
+        }
+        .card p {
+            font-size: 14px;
+            color: #95a5a6;
+            line-height: 1.6;
+        }
+        .card .arrow {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #3498db;
+            font-weight: 500;
+        }
+        .data-list {
+            background: #1e2d3d;
+            border: 1px solid #2c3e50;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 48px;
+        }
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #2c3e50;
+        }
+        .data-item:last-child { border-bottom: none; }
+        .data-name {
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+        .data-name .code {
+            font-family: 'SF Mono', monospace;
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-left: 8px;
+        }
+        .data-link {
+            font-size: 13px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .data-link:hover { text-decoration: underline; }
+        .tech-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .tech-badge {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: #2c3e50;
+            color: #bdc3c7;
+        }
+        .footer {
+            text-align: center;
+            padding: 32px;
+            font-size: 13px;
+            color: #7f8c8d;
+            border-top: 1px solid #2c3e50;
+        }
+        .footer a { color: #3498db; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>AI-Quant</h1>
+    <div class="tagline">中芯国际 A/H 股行情分析看板</div>
+    <div class="meta">688981.SH (科创板) · 00981.HK (港股) · 2025-07 ~ 2026-07</div>
+    <div style="margin-top: 24px;" class="tech-badges">
+        <span class="tech-badge">Python 3</span>
+        <span class="tech-badge">ECharts 5.5</span>
+        <span class="tech-badge">Tushare API</span>
+        <span class="tech-badge">腾讯财经 API</span>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section-title">可视化看板</div>
+    <div class="cards">
+        <a href="outputs/smic_kline_panel.html" class="card">
+            <div class="card-icon">📈</div>
+            <h3>A股 K线行情面板</h3>
+            <p>中芯国际 688981.SH 科创板日线 K线图，含 MA5/10/20/60 均线、成交量柱状图、涨红跌绿配色。</p>
+            <div class="arrow">查看看板 →</div>
+        </a>
+        <a href="outputs/smic_ah_comparison.html" class="card">
+            <div class="card-icon">📊</div>
+            <h3>A/H 股对比分析看板</h3>
+            <p>A股与港股并排 K线对比、归一化价格走势、AH 溢价率走势、成交量对比、关键指标统计表。</p>
+            <div class="arrow">查看看板 →</div>
+        </a>
+    </div>
+
+    <div class="section-title">原始数据文件</div>
+    <div class="data-list">
+        <div class="data-item">
+            <span class="data-name">A股日线数据 <span class="code">CSV</span></span>
+            <a href="outputs/smic_688981_daily.csv" class="data-link">下载 →</a>
+        </div>
+        <div class="data-item">
+            <span class="data-name">A股日线数据 <span class="code">JSON</span></span>
+            <a href="outputs/smic_688981_daily.json" class="data-link">下载 →</a>
+        </div>
+        <div class="data-item">
+            <span class="data-name">H股日线数据 <span class="code">CSV</span></span>
+            <a href="outputs/smic_0981_hk_daily.csv" class="data-link">下载 →</a>
+        </div>
+        <div class="data-item">
+            <span class="data-name">H股日线数据 <span class="code">JSON</span></span>
+            <a href="outputs/smic_0981_hk_daily.json" class="data-link">下载 →</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>AI-Quant · 数据来源: Tushare / 腾讯财经 · 仅供学习参考，不构成投资建议</p>
+    <p style="margin-top: 8px;"><a href="https://github.com/zx18982/ai-quant">GitHub 仓库</a></p>
+</div>
+
+</body>
+</html>
