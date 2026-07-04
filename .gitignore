@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# WorkBuddy internal
+.workbuddy/
+
+# Temp/debug files
+debug_*.py
+try_*.py
+hkd_cny_rate.json
